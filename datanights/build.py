@@ -10,6 +10,9 @@ from team import link_team_names
 BASE = Path(__file__).resolve().parent
 OUT = BASE / 'dist'
 MANIFEST = '.build-manifest.json'
+DONATE_FOOTER = (
+    '<footer><div class="donate-footer"><a href="https://datahack.org.il/donate/">Donate</a></div></footer>'
+)
 
 with tempfile.TemporaryDirectory(prefix='.datanights-build-', dir=BASE) as temporary:
     stage = Path(temporary)
@@ -24,9 +27,12 @@ with tempfile.TemporaryDirectory(prefix='.datanights-build-', dir=BASE) as tempo
             source = apply_syllabi(source)
         if page == stage / 'blank/index.html':
             source = link_team_names(source)
+        # Both captured layouts share one footer after the responsive wrappers.
+        source = source.replace('</body>', DONATE_FOOTER + '</body>', 1)
         source = source.replace('<html lang="he" dir="rtl">', '<html lang="en">', 1)
         source = source.replace('<body>', '<body class="responsive"><script>document.body.classList.toggle("device-mobile-responsive", matchMedia("(max-width: 750px)").matches)</script>', 1)
-        source = source.replace('</head>', '<script defer src="/datanights/forms/newsletter.js"></script></head>', 1)
+        source = source.replace('</head>', '<link rel="stylesheet" href="/assets/donate-footer.css">'
+                                '<script defer src="/datanights/forms/newsletter.js"></script></head>', 1)
         source = re.sub(r'(<form\b[^>]*aria-label="Subscribe 1"[^>]*>)(.*?)(</form>)',
                         lambda m: m[1] + re.sub(r'<input\b', '<input disabled data-preview-disabled', m[2]) + m[3], source, flags=re.S)
         source = source.replace('</form>', '<noscript><p>For newsletter signup, visit the <a href="https://5f6f5ce8.sibforms.com/serve/MUIFAD_Xp6chqrR_yxAODllDypizhsVCkvp2Wxi4if9xndXPp7LkY3mZ1e0UCmzZVgH4DJf3ClkDfRy7NJ-U1CH6_PEUT4j6i8I1M9_jrKi0pKCJFXrU7uHY_8mp46E6_gftwsjba4hnkRdkvOkkH9CvXtgpeOA6j0L2NXrevt-MCs24z-u1jStf8vqHy0h3ZoYC1F5IR7MsbiGaOg==">hosted signup form</a>.</p></noscript></form>')
