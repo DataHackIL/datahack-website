@@ -1,0 +1,23 @@
+.donate-footer {
+  display: block;
+  position: relative;
+  grid-column: 1 / -1;
+  padding: 8px 16px;
+  background: #202830;
+  text-align: center;
+}
+
+.donate-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: #fff;
+  font: 600 16px/1.4 system-ui, sans-serif;
+  text-decoration: underline;
+}
+
+.donate-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
