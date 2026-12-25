@@ -53,7 +53,74 @@
   text-decoration: underline;
 }
 .donate-footer .donate-link:focus-visible,
-nav a[href="/donate/"]:focus-visible {
+nav a[href^="https://www.jgive.com/"]:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -2px;
+}
+
+/* Keep the captured homepage grid, with a new track before Supporters.
+   The two Programs sections swap tracks at smaller widths. */
+#c1dmp .c1dmp-container {
+  grid-template-rows: auto 0px auto auto auto auto var(--secondary-program-track, 0px)
+    auto auto auto auto auto 0px auto;
+}
+@media (max-width: 1000px) {
+  #c1dmp .c1dmp-container { --secondary-program-track: auto; }
+}
+#c1dmp #donate { grid-area: 8 / 1 / 9 / 2; }
+#c1dmp #comp-mhkmybxd { grid-row: 9 / 10; }
+#c1dmp #comp-mipxfkfp { grid-row: 10 / 11; }
+#c1dmp #comp-miq3c09s { grid-row: 11 / 12; }
+#c1dmp #comp-ly5jjydz { grid-row: 12 / 13; }
+#c1dmp #comp-kbgakxmn { grid-row: 13 / 14; }
+#c1dmp #comp-mirju1kg { grid-row: 14 / 15; }
+
+.donate-section {
+  box-sizing: border-box;
+  position: relative;
+  pointer-events: auto;
+  inline-size: 100%;
+  padding: clamp(24px, 5vw, 56px) 20px;
+  scroll-margin-top: 7rem;
+  background: #181a20;
+  color: #fff;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+.donate-section-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  max-inline-size: 960px;
+  margin-inline: auto;
+}
+.donate-section h2 {
+  margin: 0 0 8px;
+  font-size: clamp(25px, 3vw, 35px);
+  line-height: 1.2;
+}
+.donate-section p {
+  max-inline-size: 62ch;
+  margin: 0;
+  color: #e6e6e8;
+}
+.donate-section .donate-button {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: 48px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: #edff58;
+  color: #151515;
+  font-weight: 700;
+  text-decoration: none;
+}
+.donate-section .donate-button:hover {
+  text-decoration: underline;
+}
+.donate-section .donate-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
 }

@@ -11,7 +11,8 @@ BASE = Path(__file__).resolve().parent
 OUT = BASE / 'dist'
 MANIFEST = '.build-manifest.json'
 DONATE_FOOTER = (
-    '<footer><div class="donate-footer"><a href="https://datahack.org.il/donate/">Donate</a></div></footer>'
+    '<footer><div class="donate-footer"><a href="https://www.jgive.com/new/he/ils/donation-targets/181554">'
+    'Donate to DataHack via JGive</a></div></footer>'
 )
 
 with tempfile.TemporaryDirectory(prefix='.datanights-build-', dir=BASE) as temporary:

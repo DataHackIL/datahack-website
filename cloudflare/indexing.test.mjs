@@ -18,3 +18,17 @@ test('indexing and redirect policy is host and method specific', async () => {
     if (status === 308) assert.equal(response.headers.get('Location'), 'https://datahack.org.il/team?x=1');
   }
 });
+
+test('legacy donation URLs lead to the homepage section without redirecting POST', async () => {
+  for (const [host, path, method, target] of [
+    ['datahack.org.il', '/donate/', 'GET', 'https://datahack.org.il/#donate'],
+    ['www.datahack.org.il', '/donate?source=example', 'HEAD', 'https://datahack.org.il/?source=example#donate'],
+    ['random.pages.dev', '/donate', 'GET', 'https://random.pages.dev/#donate'],
+    ['datahack.org.il', '/donate/', 'POST', null],
+  ]) {
+    const request = new Request(`https://${host}${path}`, { method });
+    const response = await onRequest({ request, next: async () => new Response('ok') });
+    assert.equal(response.status, target ? 301 : 200);
+    assert.equal(response.headers.get('Location'), target);
+  }
+});
