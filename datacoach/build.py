@@ -7,7 +7,8 @@ from html import escape
 BASE = Path(__file__).resolve().parent
 OUT = BASE / 'dist'
 DONATE_FOOTER = (
-    '<div class="donate-footer"><a href="https://datahack.org.il/donate/">Donate</a></div>'
+    '<div class="donate-footer"><a href="https://www.jgive.com/new/he/ils/donation-targets/181554">'
+    'Donate to DataHack via JGive</a></div>'
 )
 NEWSLETTER = 'https://5f6f5ce8.sibforms.com/serve/MUIFAGaNcdpQVojS4IkANstHZD7cniCwuH-jLMijZdCwv1X6EUY8WeDUuYwKddGqw9mFfvxdVwGIZcZ2NKTG6y0cRDgyqtKIOQdbMK5jmhpFeCrNSkWLh0LUqa1h5iHNRCci68LQRPwG4gbZqk6YYLaopuVz-WVF6_Iwm1VzJrE7sDMC-7tFvxikrK0htEjQimOueIkTBkY7Kn-ioA=='
 
